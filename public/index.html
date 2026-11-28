@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXORA</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="logo">✦ NEXORA</div><div id="account">Sunucu kontrol ediliyor...</div></header>
+<main>
+<section id="authPanel" class="panel auth">
+ <h2>🚀 NEXORA'ya Hoş Geldin</h2>
+ <div class="tabs"><button id="tabLogin">Giriş Yap</button><button id="tabRegister" class="secondary">Hesap Oluştur</button></div>
+ <div id="loginForm"><label>Kullanıcı adı veya e-posta</label><input id="loginName" maxlength="254" autocomplete="username"><label>Şifre</label><input id="loginPass" type="password" maxlength="128" autocomplete="current-password"><button id="loginBtn">Giriş Yap</button></div>
+ <div id="registerForm" class="hidden"><label>Kullanıcı adı</label><input id="regName" maxlength="24" placeholder="3-24 karakter"><label>E-posta</label><input id="regEmail" type="email" maxlength="254"><label>Şifre</label><input id="regPass" type="password" maxlength="128" placeholder="En az 8 karakter"><button id="registerBtn">Hesap Oluştur</button></div>
+ <p id="authStatus" class="status"></p><p class="small">Şifreni kimseyle paylaşma. Gerçek kişisel bilgilerini herkese açık paylaşma.</p>
+</section>
+
+<section id="app" class="hidden">
+ <nav class="main-nav">
+  <button data-view="me" class="active">Ben</button>
+  <button data-view="friends">Arkadaşlarım</button>
+  <button data-view="search">Arkadaş ara</button>
+  <button data-view="chat">Sohbet</button>
+ </nav>
+
+ <section data-section="me" class="view-section">
+  <div class="panel row">
+   <div><h2>👤 Ben</h2><strong id="myName"></strong><div class="small" id="myId"></div></div>
+   <button id="logout" class="danger">Çıkış Yap</button>
+  </div>
+  <section class="panel"><h2>📰 NEXORA Akış</h2><textarea id="postText" maxlength="3000" placeholder="Aklından geçenleri paylaş..."></textarea><input id="postUrl" maxlength="2000" placeholder="İsteğe bağlı HTTPS medya bağlantısı"><button id="publishPost">Paylaş</button><p id="postStatus" class="status"></p><div id="posts"></div></section>
+  <section class="panel"><h2>🤖 NEXORA AI (Ollama)</h2><p class="small">Ollama, NEXORA sunucusunun çalıştığı bilgisayarda açık olmalıdır.</p><textarea id="aiPrompt" maxlength="4000" placeholder="NEXORA AI'ya sor..."></textarea><button id="askAI">Sor</button><p id="aiStatus" class="status"></p><div id="aiAnswer" class="card hidden"></div></section>
+ </section>
+
+ <section data-section="friends" class="view-section hidden">
+  <section class="panel"><div class="row"><h2>👥 Arkadaşlarım</h2><input id="friendFilter" class="compact-input" placeholder="Arkadaşlarımda ara"></div><p class="small">Bir arkadaşınla mesajlaşabilir veya özel oda başlatabilirsin.</p><div id="friends"></div></section>
+  <section class="panel"><h2>📨 Gelen arkadaşlık istekleri</h2><div id="requests"></div></section>
+ </section>
+
+ <section data-section="search" class="view-section hidden">
+  <section class="panel"><h2>🔎 Arkadaş ara</h2><p class="small">Kullanıcı adıyla veya tam e-posta adresiyle ara.</p><div class="flex"><input id="userQuery" placeholder="Kullanıcı adı veya tam e-posta"><button id="searchBtn">Ara</button></div><div id="searchResults"></div><p id="searchStatus" class="status"></p></section>
+ </section>
+
+ <section data-section="chat" class="view-section chat-view hidden">
+  <div class="chat-topbar"><button id="backFromChat" class="secondary">← Geri</button><h2>💬 Sohbet</h2><span class="small">Özel sohbet ve oda</span></div>
+  <div class="chat-layout">
+   <aside class="chat-sidebar panel"><h3>Arkadaş seç</h3><select id="chatFriendSelect"><option value="">Sohbet etmek için arkadaş seç</option></select><p class="small">Arkadaş listenden birini seçerek özel mesajlarını aç.</p><div id="chatFriendHint" class="small"></div></aside>
+   <div class="chat-main">
+    <section class="panel dm-panel"><h2 id="chatTitle">Bir arkadaş seçerek sohbete başla.</h2><div id="messages" class="scrollbox"><p class="empty">Henüz sohbet seçilmedi.</p></div><form id="dmForm" class="flex"><input id="dmText" maxlength="4000" placeholder="Mesajını yaz..." disabled><button id="dmSend" disabled>Gönder</button></form><p id="typing" class="small"></p></section>
+    <section class="panel room-panel"><h2>🚪 Arkadaşla oda sohbeti</h2><p class="small">Arkadaşlarım bölümündeki “Arkadaşla sohbet” düğmesi odayı oluşturur ve arkadaşına davet gönderir.</p><div class="row"><button id="createRoom">Yeni oda oluştur</button><div class="room-join"><input id="roomCode" maxlength="6" placeholder="6 haneli oda kodu"><button id="joinRoom">Katıl</button></div></div><p id="roomStatus" class="status"></p><div class="flex"><input id="roomSearch" placeholder="Oda mesajlarında ara"><button id="roomSearchBtn">Ara</button></div><div id="roomSearchResults"></div><div id="roomMessages" class="scrollbox"><p class="empty">Oda mesajları burada görünür.</p></div><form id="roomForm" class="flex"><input id="roomText" maxlength="2000" placeholder="Odaya mesaj yaz..." disabled><button id="roomSend" disabled>Gönder</button></form><div class="row"><button id="leaveRoom" class="secondary" disabled>Odadan ayrıl</button><button id="inviteFriend" class="secondary" disabled>Seçili arkadaşı davet et</button></div><div id="roomInvite" class="card hidden"></div></section>
+    <section class="panel"><h2>📞 Sesli / Görüntülü arama</h2><p class="small">Çevrimiçi arkadaşını seçip doğrudan ara. Mikrofon/kamera izni gerekir.</p><button id="audioCall">🎤 Sesli ara</button><button id="videoCall">📹 Görüntülü ara</button><div id="incoming" class="card hidden"><p id="incomingText">Gelen arama...</p><button id="acceptCall" class="success">Kabul et</button><button id="rejectCall" class="danger">Reddet</button></div><div id="videoArea" class="hidden"><video id="localVideo" autoplay muted playsinline></video><video id="remoteVideo" autoplay playsinline></video></div><button id="hangup" class="danger hidden">Aramayı bitir</button><p id="callStatus" class="status"></p></section>
+   </div>
+  </div>
+ </section>
+</section>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
